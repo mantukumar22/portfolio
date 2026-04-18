@@ -1,0 +1,22 @@
+import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Toaster } from "@/components/ui/toaster";
+import Home from "@/pages/Home";
+
+function Router() {
+  return (
+    <Switch>
+      <Route path="/" component={Home} />
+    </Switch>
+  );
+}
+
+function App() {
+  return (
+    <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+      <Router />
+      <Toaster />
+    </WouterRouter>
+  );
+}
+
+export default App;
